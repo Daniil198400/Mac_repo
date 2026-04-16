@@ -62,7 +62,6 @@ let screenshot = await page.screenshot({ fullPage: true });
       contentType: 'image/png',
     });
 
-
     await page.getByTestId('login-submit-button-popup').click();
 
     const success = await waitLoginSuccess(page);

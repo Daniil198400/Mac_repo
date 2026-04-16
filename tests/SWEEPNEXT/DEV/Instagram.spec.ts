@@ -29,7 +29,7 @@ await page.getByTestId('login-email-input').click();
 await page.getByTestId('login-email-input').fill('dksld1@gmail.com');
 await page.getByTestId('login-password-input').click();
 await page.getByTestId('login-password-input').fill('Qwerty1!');
-await page.getByTestId('login-submit-button').click();
+await page.getByTestId('login-submit-button-popup').click();
 await page.getByTestId('avatar-progress').click();
 
 await delay5Seconds();

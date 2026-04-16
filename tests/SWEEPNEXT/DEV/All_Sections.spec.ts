@@ -5,20 +5,35 @@ import { delay10Seconds, delay5Seconds } from '../../../utils/utils';
 
 
 const test = base.extend<{}>({
-context: async ({ browser }, use) => {
-const context = await browser.newContext({
- httpCredentials: {
- username: 'sweepnext',
- password: 'sweepnext!',
-},
- });
- await use(context);
- await context.close();
-},
+  context: async ({ browser }, use) => {
+    const context = await browser.newContext({
+      httpCredentials: {
+        username: 'sweepnext',
+        password: 'sweepnext!',
+      },
+      viewport: { width: 1650, height: 1080 }, // опционально, чтобы было больше видно
+    });
+
+    // Зум 75% для всех страниц в этом context
+    // await context.addInitScript(() => {
+    //   const applyZoom = () => {
+    //     document.documentElement.style.zoom = '85%';
+    //   };
+
+    //   if (document.readyState === 'loading') {
+    //     document.addEventListener('DOMContentLoaded', applyZoom);
+    //   } else {
+    //     applyZoom();
+    //   }
+    // });
+
+    await use(context);
+    await context.close();
+  },
 });
 
 
-test('@Regress insta', async ({ page }) => {
+test('@Regress all sections', async ({ page }) => {
 
 await page.goto('https://sweepnext-stage.wiztechgroup-services.com');
 
@@ -29,7 +44,7 @@ await page.getByTestId('login-email-input').click();
 await page.getByTestId('login-email-input').fill('dksld1@gmail.com');
 await page.getByTestId('login-password-input').click();
 await page.getByTestId('login-password-input').fill('Qwerty1!');
-await page.getByTestId('login-submit-button').click();
+await page.getByTestId('login-submit-button-popup').click();
 await page.getByTestId('avatar-progress').click();
 
 await delay5Seconds();
