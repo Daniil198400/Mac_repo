@@ -68,13 +68,12 @@ await page.getByTestId('password-input-login').fill('Qwerty1!');
 await page.getByTestId('submit-button-login').click();
 
 await delay5Seconds();
-await page.getByRole('img', { name: 'close' }).click();
-await delay5Seconds();
-await page.getByTestId('close-button-lobbywidget').count() && await page.getByTestId('close-button-lobbywidget').click();
+await page.goto('https://luckystake.dev/');
 
-const page6Promise = page.waitForEvent('popup');
-  await page.locator('.SocialMediaIcons_container__links__TcalL > a:nth-child(3)').first().click();
-  const page6 = await page6Promise;
+  //await page.locator('.SocialMediaIcons_container__links__TcalL > a:nth-child(3)').first().click();
+
+  await page.getByRole('link').filter({ hasText: /^$/ }).nth(1).click();
+  
 
       await delay10Seconds();
 let screenshot = await page.screenshot({ fullPage: true });

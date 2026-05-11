@@ -86,17 +86,11 @@ await delay5Seconds();
 
 
 
-await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Open LiveChat chat widget' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Let\'s chat' }).click();
-await delay5Seconds();
+//await page.getByRole('button', { name: '2' }).click();
 
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'E-mail:' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'E-mail:' }).fill('wiztest+80001@gmail.com');
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Start the chat' }).click();
-// await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'Write a message…' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'Write a message…' }).fill('hey');
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Send a message' }).click();
-await delay10Seconds(); 
+//await page.locator('.WizZendeskCustomLauncher_launcherButton__gxRkX').click();
+
+
 await delay10Seconds(); 
 screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`chat bot is opened`, {

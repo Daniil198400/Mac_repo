@@ -89,10 +89,9 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     contentType: 'image/png',
   });
 
-  // closing search button
-  await page.getByRole('button').filter({ hasText: /^$/ }).nth(1).click();
-
-  await delay5Seconds();
+  
+  await page.getByTestId('close-button-searchgames').click();
+  await page.goto('https://luckystake.dev/themes');
   await page.getByRole('button', { name: 'Gems' }).click();
   await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
@@ -145,7 +144,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     contentType: 'image/png',
   });
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
   await page.getByRole('button', { name: 'Christmas' }).click();
   await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
@@ -191,7 +189,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
 
   await delay5Seconds();
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
   await page.goto('https://luckystake.dev/provider');
   await page.getByRole('link', { name: 'Novomatic' }).click();
   await delay5Seconds();
@@ -204,7 +201,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
   await delay5Seconds();
 
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
   await page.getByRole('link', { name: 'Gamzix' }).click();
   await delay5Seconds();
@@ -214,7 +210,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
 
 
 
@@ -228,7 +223,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
 
     await page.goto('https://luckystake.dev/provider');
   await page.getByRole('link', { name: 'RedRake' }).click();
@@ -239,7 +233,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     contentType: 'image/png',
   });
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
  
   await page.goto('https://luckystake.dev/provider');
 
@@ -251,7 +244,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Max Win Gaming' }).click();
@@ -265,7 +257,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
   
     await delay5Seconds();
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Four Leaf Gaming' }).click();
@@ -276,7 +267,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Storm Gaming' }).click();
@@ -287,7 +277,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Relax' }).click();
@@ -302,7 +291,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
   await delay5Seconds();
 
  
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Print Studios' }).click();
@@ -313,7 +301,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: '4ThePlayer' }).click();
@@ -324,7 +311,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();  
   await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Fantasma Games' }).click();
@@ -335,8 +321,8 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
-    await page.goto('https://luckystake.dev/provider');
+
+  await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Rubyplay' }).click();
   await delay5Seconds();
@@ -348,7 +334,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
   });
 
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Peter & Sons' }).click();
@@ -359,7 +344,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Trigger' }).click();
@@ -370,7 +354,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await page.goto('https://luckystake.dev/provider');
 
   await page.getByRole('link', { name: 'Spinomenal' }).click();
@@ -382,7 +365,6 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     contentType: 'image/png',
   });
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
     await delay5Seconds();
 
   screenshot = await page.screenshot({ fullPage: true });
@@ -390,7 +372,7 @@ test('@CheckPresenceOfGames Checking All Games Sections', async ({ context }) =>
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
+
   await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach('Clicking Back: Lobby', {

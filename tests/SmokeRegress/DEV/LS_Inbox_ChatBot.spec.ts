@@ -84,24 +84,19 @@ screenshot = await page.screenshot({ fullPage: true });
 await delay5Seconds();
 // await page.locator('[id="_sm_frame6589320797141441"]').contentFrame().locator('.close').click();
 
+await page.goto('https://luckystake.dev/')
 
 
-await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Open LiveChat chat widget' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Let\'s chat' }).click();
+
+await page.getByTestId('chatbot-button-lobby').click();
 await delay5Seconds();
 
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'E-mail:' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'E-mail:' }).fill('dksld111@gmail.com');
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Start the chat' }).click();
-// await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'Write a message…' }).click();
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('textbox', { name: 'Write a message…' }).fill('hey');
-await page.locator('iframe[name="chat-widget"]').contentFrame().getByRole('button', { name: 'Send a message' }).click();
-await delay10Seconds();  
 screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`chat bot is opened`, {
       body: screenshot,
       contentType: 'image/png', })
 await delay5Seconds();
+
 
 
 });

@@ -36,8 +36,8 @@ test('Peter & Sons', async ({ page }) => {
   await page.goto('https://luckystake.dev/');
 
   await page.getByTestId('login-header').click()
-  await page.getByTestId('email-input-login').fill('dksld2012@gmail.com');
-  await page.getByTestId('password-input-login').fill('Qwerty1!');
+  await page.getByTestId('email-input-login').fill('dksld144@gmail.com');
+  await page.getByTestId('password-input-login').fill('Qwerty1!!');
   await page.getByTestId('submit-button-login').click();
 
 await delay5Seconds();

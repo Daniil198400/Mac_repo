@@ -57,22 +57,43 @@ export async function handleAllPopups(page: import('@playwright/test').Page, att
 
 test('@Regress rewards test', async ({ page }) => {
 
+  // Пул возможных эмейлов — выбираем один рандомно
+  const EMAILS = [
+    'wiztest+80001@gmail.com',
+    'wiztest+70001@gmail.com',
+    'dksld1@gmail.com',
+    'dksld122@gmail.com',
+    'wiztest+20122012@gmail.com',
+    'wiztest+2008@gmail.com'
+  ] as const;
 
-await page.goto('https://luckystake.com/');
 
-await page.getByTestId('login-header').click();
-await page.getByTestId('email-input-login').click();
-await page.getByTestId('email-input-login').fill('wiztest+80001@gmail.com');
-await page.getByTestId('password-input-login').click();
-await page.getByTestId('password-input-login').fill('Qwerty1!');
-await page.getByTestId('submit-button-login').click();
-await delay5Seconds();
-let screenshot = await page.screenshot({ fullPage: true });
-    test.info().attach(`login is completed`, {
-      body: screenshot,
-      contentType: 'image/png', 
-    });
-await delay5Seconds();
+
+
+
+
+  const EMAIL = EMAILS[Math.floor(Math.random() * EMAILS.length)];
+  console.log(`🔐 Используем email: ${EMAIL}`);
+  test.info().annotations.push({ type: 'email', description: EMAIL });
+
+  await page.goto('https://luckystake.com/');
+
+  await page.getByTestId('login-header').click();
+  await page.getByTestId('email-input-login').click();
+  await page.getByTestId('email-input-login').fill(EMAIL);
+  await page.getByTestId('password-input-login').click();
+  await page.getByTestId('password-input-login').fill('Qwerty1!');
+  await page.getByTestId('submit-button-login').click();
+
+  await delay5Seconds();
+  let screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach(`login is completed (${EMAIL})`, {
+    body: screenshot,
+    contentType: 'image/png',
+  });
+  await delay5Seconds();
+
+ 
 
 await page.goto('https://luckystake.com/');
 await page.getByRole('link', { name: 'Rewards' }).click();

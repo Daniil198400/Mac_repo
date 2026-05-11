@@ -72,6 +72,24 @@ async function waitLoginSignals(page: import('@playwright/test').Page) {
   return result === true; // true — успех; false — либо ошибка, либо таймаут вернул false
 }
 
+// ===== ХЕЛПЕР: выбор «другого» пароля из набора =====
+/**
+ * Возвращает пароль из `passwords`, отличающийся от `usedPassword`.
+ * Если такого нет — кидает осмысленную ошибку (массив должен содержать
+ * хотя бы один пароль, отличный от того, с которым вошли).
+ */
+function pickOtherPassword(usedPassword: string, passwords: string[]): string {
+  const other = passwords.find((p) => p !== usedPassword);
+  if (!other) {
+    throw new Error(
+      `В массиве паролей нет альтернативы для смены. Использованный: "${usedPassword}", доступные: [${passwords
+        .map((p) => `"${p}"`)
+        .join(', ')}]`
+    );
+  }
+  return other;
+}
+
 // ===== ХЕЛПЕР: логин с fallback-паролями (ОБНОВЛЕНО, НЕ ВЫБИВАЕТ) =====
 async function loginWithFallback(
   page: import('@playwright/test').Page,
@@ -130,27 +148,33 @@ async function closePopupsIfPresent(page: import('@playwright/test').Page) {
 }
 
 // ===== ХЕЛПЕР: смена пароля с автоподстановкой =====
+/**
+ * Заполняет форму смены пароля строго по правилу:
+ *  - Current password           ← `currentPassword` (тот, с которым вошли)
+ *  - New password               ← пароль из `passwords`, отличный от `currentPassword`
+ *  - Confirm New Password       ← тот же «другой» пароль
+ */
 async function changePasswordSmart(
   page: import('@playwright/test').Page,
   currentPassword: string,
   passwords: string[],
 ) {
-  const newPassword = passwords.find((p) => p !== currentPassword) ?? currentPassword;
-  console.log(`🔄 Меняем пароль: старый = ${currentPassword}, новый = ${newPassword}`);
+  // Жёсткий выбор «другого» пароля — без молчаливого фолбэка на тот же самый.
+  const newPassword = pickOtherPassword(currentPassword, passwords);
+
+  console.log(
+    `🔄 Меняем пароль: Current = "${currentPassword}" (с которым вошли), New/Confirm = "${newPassword}" (не использованный)`
+  );
 
   await delay5Seconds();
-  // await page.getByRole('link', { name: 'Profile' }).click();
-await page.goto('https://luckystake.com/account/details');
+  await page.goto('https://luckystake.com/account/details');
   await delay10Seconds();
-await delay5Seconds();
+  await delay5Seconds();
 
-
-  // await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Hide greeting' }).click();
-// await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Hide greeting' }).click();
-
-
-
+  // 1) В первое поле — пароль, с которым вошли в систему
   await page.getByRole('textbox', { name: 'Current password' }).fill(currentPassword);
+
+  // 2) В New password и Confirm New Password — тот пароль, который НЕ был использован при логине
   await page.getByRole('textbox', { name: 'New password', exact: true }).fill(newPassword);
   await page.getByRole('textbox', { name: 'Confirm New Password' }).fill(newPassword);
 
@@ -166,7 +190,7 @@ await delay5Seconds();
 // ===== ТЕСТ =====
 test('@Regress login, change password and logout, login', async ({ page }) => {
   const PASSWORDS = ['Qwerty1!!', 'Qwerty1!!!!!!!!!!'];
-  const EMAIL = 'dksld999@gmail.com';
+  const EMAIL = 'dksld9999@gmail.com';
 
   // для наглядности и чтобы «не выбивало» сразу — включим артефакты
   test.info().setTimeout(test.info().timeout + 15_000);
@@ -190,27 +214,35 @@ test('@Regress login, change password and logout, login', async ({ page }) => {
     return; // аккуратно выходим, не закрывая всё к чертям
   }
 
+  // Пароль, с которым реально вошли — он же пойдёт в Current password.
   const usedPassword = firstLogin.passwordUsed!;
+  // Пароль, который НЕ использовался при входе — он же пойдёт в New/Confirm.
+  const unusedPassword = pickOtherPassword(usedPassword, PASSWORDS);
+
+  console.log(`Использованный при логине: "${usedPassword}"`);
+  console.log(`Неиспользованный (станет новым): "${unusedPassword}"`);
+
   await delay5Seconds();
 
-await page.goto('https://luckystake.com/account/details');
-await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Hide greeting' }).click();
+  await page.goto('https://luckystake.com/account/details');
 
-
-// Меняем пароль
+  // Меняем пароль: Current = usedPassword, New/Confirm = unusedPassword
   const newPassword = await changePasswordSmart(page, usedPassword, PASSWORDS);
+
+  // Проверяем, что в форму и правда подставилось то, что мы задумали
+  expect(newPassword).toBe(unusedPassword);
 
   // Логаут
   await page.getByRole('button', { name: 'Log out' }).click();
   await page.getByRole('button', { name: 'Log out' }).nth(1).click();
 
-  // Повторный логин с новым паролем
+  // Повторный логин с новым паролем (= unusedPassword)
   await page.getByTestId('login-header').click();
   await page.getByTestId('email-input-login').fill(EMAIL);
   await page.getByTestId('password-input-login').fill(newPassword);
   await page.getByTestId('submit-button-login').click();
 
-    let screenshot = await page.screenshot({ fullPage: true });
+  let screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`password is changed`, { body: screenshot, contentType: 'image/png' });
 
   // ждём явный признак авторизации
@@ -218,11 +250,8 @@ await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByR
 
   await delay5Seconds();
 
- screenshot = await page.screenshot({ fullPage: true });
+  screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`re-login with new password`, { body: screenshot, contentType: 'image/png' });
 
-//   const screenshot = await page.screenshot({ fullPage: true });
-//   test.info().attach(`re-login with new password`, { body: screenshot, contentType: 'image/png' });
-
-//   await page.context().tracing.stop({ path: 'trace.zip' });
+  // await page.context().tracing.stop({ path: 'trace.zip' });
 });

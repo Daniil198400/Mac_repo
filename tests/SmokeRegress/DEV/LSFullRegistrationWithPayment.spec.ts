@@ -84,17 +84,22 @@ await page.getByTestId('email-input-signup').click();
 await page.getByTestId('email-input-signup').fill(generateEmail());
 await page.getByTestId('password-input-signup').click();
 await page.getByTestId('password-input-signup').fill('Qwerty1!');
-await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+await page.getByTestId('age-consent-checkbox-signup').click();
+
 await page.getByTestId('submit-button-signup').click();
-
-await delay10Seconds();
-
-await page.locator('iframe').first().contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
-
-// await page.locator('iframe').nth(3).contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
 
 await delay5Seconds();
 
+
+await page.goto('https://luckystake.dev/');
+await page.goto('https://luckystake.dev/');
+await page.goto('https://luckystake.dev/');
+await page.goto('https://luckystake.dev/');
+
+await page.getByTestId('shop-redeem-buttons').click();
+//await page.locator('iframe').nth(1).contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
+
+await delay5Seconds();
 await page.getByTestId('first-name-input-complete-profile').click();
 await page.getByTestId('first-name-input-complete-profile').fill('up');
 await page.getByTestId('last-name-input-complete-profile').click();
@@ -113,6 +118,9 @@ await page.getByTestId('day-input-complete-profile').click();
 await page.getByTestId('day-input-complete-profile').fill('22');
 await page.getByTestId('year-input-complete-profile').click();
 await page.getByTestId('year-input-complete-profile').fill('1999');
+
+
+
 await page.getByTestId('submit-button-complete-profile').click();
 let screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`registration is completed`, {
@@ -156,7 +164,7 @@ await delay5Seconds();
 
 // await page.getByRole('button', { name: 'Close' }).click();
 
-
+//4000020951595032
 
 await delay5Seconds();
 

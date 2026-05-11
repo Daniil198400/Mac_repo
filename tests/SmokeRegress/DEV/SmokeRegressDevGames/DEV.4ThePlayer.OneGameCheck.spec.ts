@@ -97,8 +97,13 @@ if (await btn.isVisible()) await btn.click();
       }
       await delay5Seconds();
 
-      const shot = await page.screenshot({ fullPage: true });
-      test.info().attach('game_after_search_button', { body: shot, contentType: 'image/png' });
+      
+  screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach('search', {
+    body: screenshot,
+    contentType: 'image/png',
+  });
+
 
       if (await visible(searchButton.nth(1), 5000)) {
         await searchButton.nth(1).click();

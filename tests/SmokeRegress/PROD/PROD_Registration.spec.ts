@@ -84,7 +84,7 @@ await page.getByTestId('email-input-signup').click();
 await page.getByTestId('email-input-signup').fill(generateEmail());
 await page.getByTestId('password-input-signup').click();
 await page.getByTestId('password-input-signup').fill('Qwerty1!');
-await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+await page.getByTestId('age-consent-checkbox-signup').click();
 await page.getByTestId('submit-button-signup').click();
 await delay10Seconds();
 
@@ -92,7 +92,7 @@ await delay10Seconds();
 
 await delay5Seconds();
 
-await page.locator('iframe').first().contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
+await page.locator('[id="__btgPromodcece363-edf2-423d-92c5-8224b0724734"]').contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
 
 await page.getByTestId('first-name-input-complete-profile').click();
 await page.getByTestId('first-name-input-complete-profile').fill('up');

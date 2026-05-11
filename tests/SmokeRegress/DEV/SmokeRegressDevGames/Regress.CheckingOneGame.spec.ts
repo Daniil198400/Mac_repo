@@ -60,7 +60,7 @@ test('@regressFastCheckingGame regress', async ({ page }) => {
 await page.goto('https://luckystake.dev/');
 
   await page.getByTestId('login-header').click();
-  await page.getByTestId('email-input-login').fill('dksld39332@gmail.com');
+  await page.getByTestId('email-input-login').fill('dksld1@gmail.com');
   await page.getByTestId('password-input-login').fill('Qwerty1!');
   await page.getByTestId('submit-button-login').click();
 
@@ -122,18 +122,19 @@ screenshot = await page.screenshot();
 await page.getByRole('button', { name: '$49.99' }).click();
 await delay5Seconds();
 
-
-await page.locator('iframe[title="WizCashier"]').contentFrame().getByRole('img').nth(2).click();
 await delay5Seconds();
 
-
+await page.locator('iframe[title="WizCashier"]').contentFrame().getByRole('img').nth(2).click();
 await page.locator('iframe[title="WizCashier"]').contentFrame().locator('#cashierIframe').contentFrame().locator('iframe[name="hosted-field-frmCCCVC"]').contentFrame().getByRole('textbox', { name: 'Security Code' }).click();
-await page.locator('iframe[title="WizCashier"]').contentFrame().locator('#cashierIframe').contentFrame().locator('iframe[name="hosted-field-frmCCCVC"]').contentFrame().getByRole('textbox', { name: 'Security Code' }).fill('411');
+await page.locator('iframe[title="WizCashier"]').contentFrame().locator('#cashierIframe').contentFrame().locator('iframe[name="hosted-field-frmCCCVC"]').contentFrame().getByRole('textbox', { name: 'Security Code' }).fill('311');
+
 await delay5Seconds();
 
 await page.locator('iframe[title="WizCashier"]').contentFrame().locator('#cashierIframe').contentFrame().getByRole('button', { name: 'Deposit' }).click();
 await delay10Seconds();
-await delay5Seconds();
+await delay10Seconds();
+await delay10Seconds();
+
 screenshot = await page.screenshot();
             test.info().attach(`deposit is done`, { 
                 body: screenshot, 

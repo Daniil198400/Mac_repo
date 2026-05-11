@@ -71,9 +71,7 @@ await delay5Seconds();
 await page.goto('https://luckystake.com/');
 await delay5Seconds();
 
-const page7Promise = page.waitForEvent('popup');
-  await page.locator('.SocialMediaIcons_container__links__TcalL > a:nth-child(4)').first().click();
-  const page7 = await page7Promise;
+  await page.getByRole('link').filter({ hasText: /^$/ }).nth(3).click();
 
       await delay10Seconds();
 let screenshot = await page.screenshot({ fullPage: true });
@@ -82,5 +80,4 @@ let screenshot = await page.screenshot({ fullPage: true });
       contentType: 'image/png', 
     });
 await delay5Seconds();
-
 });

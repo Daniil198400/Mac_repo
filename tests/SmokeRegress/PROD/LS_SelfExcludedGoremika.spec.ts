@@ -82,7 +82,9 @@ test('@Regress cool off', async ({ page }) => {
   await page.getByTestId('email-input-signup').fill(registeredEmail);
   await page.getByTestId('password-input-signup').click();
   await page.getByTestId('password-input-signup').fill(registeredPassword);
-  await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+
+
+await page.getByTestId('age-consent-checkbox-signup').click();
   await delay5Seconds();
   let screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`user name`, {

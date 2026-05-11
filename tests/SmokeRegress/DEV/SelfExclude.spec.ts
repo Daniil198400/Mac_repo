@@ -82,7 +82,9 @@ test('@Regress cool off', async ({ page }) => {
   await page.getByTestId('email-input-signup').fill(registeredEmail);
   await page.getByTestId('password-input-signup').click();
   await page.getByTestId('password-input-signup').fill(registeredPassword);
-  await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+  await page.getByTestId('age-consent-checkbox-signup').click();
+  await page.getByTestId('submit-button-signup').click();
+
   await delay5Seconds();
   let screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`user name`, {
@@ -90,8 +92,6 @@ test('@Regress cool off', async ({ page }) => {
     contentType: 'image/png',
   });
   await delay5Seconds();
-
-  await page.getByTestId('submit-button-signup').click();
 
 //   await page.getByTestId('first-name-input-complete-profile').click();
 //   await page.getByTestId('first-name-input-complete-profile').fill('up');
@@ -115,33 +115,51 @@ await delay5Seconds();
 
   await page.goto('https://luckystake.dev/');
   await page.getByTestId('close-button-lobbywidget').count() && await page.getByTestId('close-button-lobbywidget').click();
+  await page.goto('https://luckystake.dev/');
 
   // await page.getByRole('img', { name: 'close' }).click();
   // await page.locator('iframe').nth(3).contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
   
 
-  await page.locator('#scrollBait__scrollable_layout').getByRole('link', { name: 'Player Safety' }).click();
-  await delay5Seconds();
-  await page.getByRole('link', { name: 'Take a Break' }).click();
-  await delay5Seconds();
+//ДОБАВИТЬ ЛОКАТОР НА ФУТЕР С ТЕСТ АЙДИ
 
+
+await page.getByTestId('player-safety-footer').click();
+
+  await delay5Seconds();
   
-await page.goto('https://luckystake.dev/player-safety?modal=CoolOff');
-await delay5Seconds; 
+await page.reload();
 
-  await page.locator('div').filter({ hasText: /^30 Days$/ }).getByRole('button').click();
+  await page.getByRole('link', { name: 'Take a Break' }).click();
+  await page.getByTestId('1-minute-button-take-break').click();
+
   await delay5Seconds();
-  await page.getByRole('button', { name: 'Submit' }).click();
+   screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach(`1 minute cool off`, {
+    body: screenshot,
+    contentType: 'image/png',
+  });
+  await delay5Seconds();
+
+  await page.getByTestId('submit-button-take-break').click();
+await delay5Seconds();
+screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach(` submit button`, {
+    body: screenshot,
+    contentType: 'image/png',
+  });
     await delay5Seconds();
-  await page.getByRole('button', { name: 'Submit' }).click();
 
-  await delay5Seconds();
+  await page.getByTestId('submit-button-cool-off').click();
+
+await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`after submit button`, {
     body: screenshot,
     contentType: 'image/png',
   });
     await delay5Seconds();
+
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`user is self-excluded`, {
     body: screenshot,

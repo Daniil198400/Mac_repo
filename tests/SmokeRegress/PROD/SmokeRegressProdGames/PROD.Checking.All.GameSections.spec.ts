@@ -35,9 +35,12 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   // --- Social Games -> Popular ---
   // await page.getByText('Social Games').click();
   await page.getByRole('navigation').getByRole('link', { name: 'Popular' }).click();
-  await delay10Seconds();
-  await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Hide greeting' }).click();
-  await delay5Seconds();
+  await page.locator('.WizZendeskCustomLauncher_launcherButton__gxRkX').click();
+
+
+await delay5Seconds();
+await page.goto('https://luckystake.com/popular')
+
 
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach('popular', {
@@ -45,11 +48,10 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
     contentType: 'image/png',
   });
 
-  // --- нажимаем Load More ---
-  await page.getByRole('button', { name: 'Load More' }).click();
-  await page.getByRole('button', { name: 'Load More' }).click();
-
   await delay5Seconds();
+
+
+  await page.getByRole('button', { name: 'Load More' }).click();
 
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach('popular_after_load_more', {
@@ -69,12 +71,6 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   });
 
   await delay5Seconds();
-  await page.getByText('New & Exclusive').nth(1).click();
-  screenshot = await page.screenshot({ fullPage: true });
-  test.info().attach('New & Exclusive 2', {
-    body: screenshot,
-    contentType: 'image/png',
-  });
 
 
   // ----------------------------------Themes----------------------------------------------
@@ -97,10 +93,10 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
     contentType: 'image/png',
   });
 
-  // closing search button
-  await page.getByRole('button').filter({ hasText: /^$/ }).nth(1).click();
 
+  await page.getByTestId('close-button-searchgames').click();
   await delay5Seconds();
+
   await page.getByRole('button', { name: 'Gems' }).click();
   await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
@@ -171,7 +167,17 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
 
   await delay5Seconds();
   await page.getByRole('navigation').getByRole('link', { name: 'Slots' }).click();
+
   await delay5Seconds();
+  screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach('Slots1', {
+    body: screenshot,
+    contentType: 'image/png',
+  });
+
+
+  await page.getByRole('button', { name: 'Load More' }).click();
+await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach('Slots1', {
     body: screenshot,
@@ -193,6 +199,8 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   });
   await delay5Seconds();
 
+
+
   //Platipus
 
   await page.getByRole('link', { name: 'Platipus' }).click();
@@ -204,19 +212,21 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   });
 
 
-
   await delay5Seconds();
+
+      await page.getByRole('button', { name: 'Load More' }).click();
+await delay5Seconds();
   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach('Providers: Platipus2', {
     body: screenshot,
     contentType: 'image/png',
   });
 
+
   await delay5Seconds();
 
 //Novomatic
-
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
+await page.goto('https://luckystake.com/provider')
   await page.getByRole('link', { name: 'Novomatic' }).click();
   await delay5Seconds();
 
@@ -227,6 +237,8 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   });
   await delay5Seconds();
 
+        await page.getByRole('button', { name: 'Load More' }).click();
+
   await delay5Seconds();
 
   screenshot = await page.screenshot({ fullPage: true });
@@ -236,8 +248,8 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
   });
 
 //Gamzix
+await page.goto('https://luckystake.com/provider')
 
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
   await page.getByRole('link', { name: 'Gamzix' }).click();
   await delay5Seconds();
 
@@ -246,7 +258,6 @@ await page.locator('div').filter({ hasText: /^Social Games$/ }).getByRole('img')
     body: screenshot,
     contentType: 'image/png',
   });
-  await page.getByRole('button').filter({ hasText: /^$/ }).click();
 
   await delay5Seconds();
 

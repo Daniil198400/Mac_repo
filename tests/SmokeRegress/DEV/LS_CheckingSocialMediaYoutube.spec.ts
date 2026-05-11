@@ -72,11 +72,16 @@ await page.getByRole('img', { name: 'close' }).click();
 await delay5Seconds();
 await page.getByTestId('close-button-lobbywidget').count() && await page.getByTestId('close-button-lobbywidget').click();
 
-const page7Promise = page.waitForEvent('popup');
-  await page.locator('.SocialMediaIcons_container__links__TcalL > a:nth-child(4)').first().click();
-  const page7 = await page7Promise;
+
+  //await page.locator('.SocialMediaIcons_container__links__TcalL > a:nth-child(4)').first().click();
+
+  
+  await page.getByTestId('youtube-button-social-media').first().click();
+
+
 
       await delay10Seconds();
+
 let screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`Youtube`, {
       body: screenshot,

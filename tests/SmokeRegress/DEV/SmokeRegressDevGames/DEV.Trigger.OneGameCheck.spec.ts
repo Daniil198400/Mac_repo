@@ -52,8 +52,7 @@ await delay5Seconds();
 
   // Play now
 
-const btn = page.getByRole('button', { name: 'Play now' });
-if (await btn.isVisible()) await btn.click();
+await page.getByRole('button', { name: 'Play now' }).click();
 
   await delay5Seconds();
 
@@ -77,18 +76,21 @@ if (await btn.isVisible()) await btn.click();
     skipSearch = true;
   }
 
-  // поиск — только если не было Explore
-  if (!skipSearch) {
-    const searchButton = page.getByRole('button').filter({ hasText: /^$/ });
-    if (await visible(searchButton.first(), 3000)) {
-      await searchButton.first().click();
 
-      try {
-        await page.waitForLoadState('networkidle', { timeout: 10000 });
-      } catch {
-        console.warn('Network idle is not found after 30 sec, keep going...');
-      }
-      await delay5Seconds();
+
+
+  // поиск — только если не было Explore
+    if (!skipSearch) {
+      const searchButton = page.getByRole('button').filter({ hasText: /^$/ });
+      if (await visible(searchButton.first(), 3000)) {
+        await searchButton.first().click();
+  
+        try {
+          await page.waitForLoadState('networkidle', { timeout: 10000 });
+        } catch {
+          console.warn('Network idle is not found after 30 sec, keep going...');
+        }
+        await delay5Seconds();
 
       const shot = await page.screenshot({ fullPage: true });
       test.info().attach('game_after_search_button', { body: shot, contentType: 'image/png' });

@@ -65,8 +65,16 @@ await page.getByTestId('email-input-login').click();
 await page.getByTestId('email-input-login').fill('dksld1@gmail.com');
 await page.getByTestId('password-input-login').click();
 await page.getByTestId('password-input-login').fill('Qwerty1!');
+
+
+await page.getByText('Remember me!').click();
+
 await page.getByTestId('submit-button-login').click();
-await delay10Seconds();
+
+await delay5Seconds();
+
+await page.reload();
+
 let screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`after login`, {
       body: screenshot,
@@ -74,6 +82,13 @@ let screenshot = await page.screenshot({ fullPage: true });
     });
 // await handleAllPopups(page, 4, 1000);
 await delay5Seconds();
+
+screenshot = await page.screenshot({ fullPage: true });
+    test.info().attach(`after login`, {
+      body: screenshot,
+      contentType: 'image/png',
+    });
+
 await page.goto('https://luckystake.dev/store');
 
 await page.locator('div').filter({ hasText: /^10k\+ free 5\$4\.99$/ }).getByTestId('bundle-buy-button-shop').click();

@@ -147,7 +147,9 @@ async function changePasswordSmart(
 await page.goto('https://luckystake.dev/account/details');
   await delay10Seconds();
 await delay5Seconds();
-  await page.locator('iframe[name="chat-widget-minimized"]').contentFrame().getByRole('button', { name: 'Hide greeting' }).click();
+
+
+
 
   await page.getByRole('textbox', { name: 'Current password' }).fill(currentPassword);
   await page.getByRole('textbox', { name: 'New password', exact: true }).fill(newPassword);
@@ -205,6 +207,15 @@ await page.goto('https://luckystake.dev/account/details');
   // Меняем пароль
   const newPassword = await changePasswordSmart(page, usedPassword, PASSWORDS);
 
+  let screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach(`re-login with new password`, { body: screenshot, contentType: 'image/png' }); 
+
+await delay5Seconds();
+  screenshot = await page.screenshot({ fullPage: true });
+  test.info().attach(`re-login with new password`, { body: screenshot, contentType: 'image/png' }); 
+
+
+
   // Логаут
   await page.getByRole('button', { name: 'Log out' }).click();
   await page.getByRole('button', { name: 'Log out' }).nth(1).click();
@@ -215,7 +226,7 @@ await page.goto('https://luckystake.dev/account/details');
   await page.getByTestId('password-input-login').fill(newPassword);
   await page.getByTestId('submit-button-login').click();
 
-    let screenshot = await page.screenshot({ fullPage: true });
+   screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`password is changed`, { body: screenshot, contentType: 'image/png' });
 
   // ждём явный признак авторизации

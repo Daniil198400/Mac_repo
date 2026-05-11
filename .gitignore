@@ -34,3 +34,9 @@ REPORT_OF_ALL_GAMES.zip
 Prod.SC.ALL.Games.zip
 
 CheckingAllSectionsProd.zip
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

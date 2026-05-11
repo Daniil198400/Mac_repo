@@ -87,6 +87,9 @@ await delay10Seconds();
 
   await page.getByText('Invited Friends').click();
 
+await page.reload();
+  await page.getByText('Invited Friends').click();
+
 await delay5Seconds();
 let screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`invited users 1`, {
@@ -108,7 +111,7 @@ await page.getByTestId('email-input-signup').click();
 await page.getByTestId('email-input-signup').fill(generateEmail());
 await page.getByTestId('password-input-signup').click();
 await page.getByTestId('password-input-signup').fill('Qwerty1!');
-await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+await page.getByTestId('age-consent-checkbox-signup').click();
 await page.getByTestId('submit-button-signup').click();
 
   await delay10Seconds();

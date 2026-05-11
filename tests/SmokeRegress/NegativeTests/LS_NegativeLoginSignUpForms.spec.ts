@@ -114,7 +114,9 @@ await page.getByTestId('email-input-signup').fill('dksld144@gmail.com');
 await page.getByTestId('password-input-signup').click();
 await page.getByTestId('password-input-signup').fill('Qwerty1!');
 await page.getByRole('button', { name: 'Show' }).click();
-await page.locator('label').filter({ hasText: 'I am at least 18 years old' }).locator('span').click();
+
+
+await page.getByTestId('age-consent-checkbox-signup').click();
 await page.getByTestId('submit-button-signup').click();
 
 await delay5Seconds();  

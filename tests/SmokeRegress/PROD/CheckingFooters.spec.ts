@@ -167,7 +167,10 @@ await delay5Seconds();
 await page.goto('https://luckystake.com/');
 
 
-await page.getByRole('link', { name: 'Sweepstake Rules' }).click();
+
+
+await page.getByRole('link', { name: 'Sweepstakes Rules' }).nth(1).click();
+
 await delay5Seconds();
 screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`navigated to sweepstake rules`, {  
