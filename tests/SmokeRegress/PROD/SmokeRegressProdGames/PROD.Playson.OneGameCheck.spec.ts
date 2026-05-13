@@ -41,7 +41,7 @@ await delay10Seconds();
 
 
 
-  await page.goto('https://luckystake.com/game/real/35534');
+  await page.goto('https://luckystake.com/game/real/35517');
 await delay10Seconds();
 
   // сscreen before Play now

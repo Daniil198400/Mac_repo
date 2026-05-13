@@ -43,6 +43,7 @@ let screenshot = await page.screenshot({ fullPage: true });
 
 
 
+await page.reload();
 
   await page.locator('.PromotionCardGeneral_image__e83RA').first().click();
   await delay5Seconds();

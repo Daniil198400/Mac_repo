@@ -183,6 +183,7 @@ async function changePasswordSmart(
   const screenshot = await page.screenshot({ fullPage: true });
   test.info().attach(`change password`, { body: screenshot, contentType: 'image/png' });
 
+  
   await page.getByRole('button', { name: 'Change password' }).click();
   return newPassword;
 }

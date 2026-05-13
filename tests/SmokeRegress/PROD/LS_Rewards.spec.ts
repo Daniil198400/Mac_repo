@@ -118,7 +118,6 @@ await page.getByRole('link', { name: 'Rewards' }).click();
 await page.getByRole('button', { name: 'Refer a Friend' }).click();
 await delay5Seconds();
 await page.getByRole('button', { name: 'Copy Link' }).click();
-await delay5Seconds();
 screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`refer a friend link is copied`, {
       body: screenshot,

@@ -84,6 +84,7 @@ screenshot = await page.screenshot({ fullPage: true });
     });
 await delay5Seconds();
 
+await page.reload(); 
 
 await page.locator('#scrollBait__scrollable_layout').getByRole('link', { name: 'New & Exclusive' }).click();
 await delay5Seconds();

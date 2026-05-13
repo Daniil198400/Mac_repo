@@ -39,7 +39,7 @@ await delay5Seconds();
   await page.getByTestId('submit-button-login').click();
 await delay10Seconds();
 
-  await page.goto('https://luckystake.com/game/real/38810');
+  await page.goto('https://luckystake.com/game/real/35910');
 await delay10Seconds();
 
   // сscreen before Play now

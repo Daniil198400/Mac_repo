@@ -92,7 +92,8 @@ await delay10Seconds();
 
 await delay5Seconds();
 
-await page.locator('[id="__btgPromodcece363-edf2-423d-92c5-8224b0724734"]').contentFrame().getByRole('link', { name: 'START PLAYING' }).click();
+await page.reload();
+await page.getByTestId('shop-redeem-buttons').click();
 
 await page.getByTestId('first-name-input-complete-profile').click();
 await page.getByTestId('first-name-input-complete-profile').fill('up');

@@ -38,6 +38,8 @@ await delay5Seconds();
 
   // await page.getByRole('navigation').getByRole('link', { name: 'Store' }).click();
   await delay5Seconds();
+  await delay5Seconds();
+
   let screenshot = await page.screenshot({ fullPage: true });
     test.info().attach(`store`, {
       body: screenshot,
